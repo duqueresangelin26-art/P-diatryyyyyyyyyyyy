@@ -1,0 +1,2019 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pédiatrie — Fiche Maître</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #faf7f2;
+  --gold: #c9a84c;
+  --gold-light: #e8d49a;
+  --teal: #1a6b6b;
+  --teal-light: #2a9090;
+  --coral: #d45f3c;
+  --slate: #2c3e50;
+  --slate-mid: #445566;
+  --white: #ffffff;
+  --shadow-soft: 0 4px 32px rgba(44,62,80,0.10);
+  --shadow-card: 0 8px 40px rgba(44,62,80,0.13);
+  --radius: 18px;
+  --radius-sm: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--slate);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ===== HERO HEADER ===== */
+.hero {
+  background: linear-gradient(135deg, var(--slate) 0%, var(--teal) 60%, #0d4d4d 100%);
+  color: white;
+  padding: 60px 40px 80px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.hero::before {
+  content:'';
+  position:absolute;
+  top:-60px;right:-60px;
+  width:350px;height:350px;
+  border-radius:50%;
+  background:rgba(201,168,76,0.12);
+  animation: floatOrb 8s ease-in-out infinite;
+}
+.hero::after {
+  content:'';
+  position:absolute;
+  bottom:-80px;left:-40px;
+  width:280px;height:280px;
+  border-radius:50%;
+  background:rgba(255,255,255,0.05);
+  animation: floatOrb 11s ease-in-out infinite reverse;
+}
+@keyframes floatOrb {
+  0%,100%{transform:translateY(0) scale(1);}
+  50%{transform:translateY(-24px) scale(1.06);}
+}
+.hero-badge {
+  display:inline-block;
+  background:rgba(201,168,76,0.18);
+  border:1px solid var(--gold);
+  color:var(--gold-light);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  padding:6px 18px;
+  border-radius:20px;
+  margin-bottom:20px;
+  font-family:'DM Sans',sans-serif;
+  font-weight:600;
+}
+.hero h1 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2.2rem,5vw,3.8rem);
+  font-weight:900;
+  line-height:1.1;
+  margin-bottom:16px;
+  position:relative;z-index:1;
+}
+.hero h1 span { color:var(--gold); }
+.hero p {
+  font-size:1rem;
+  opacity:0.75;
+  max-width:500px;
+  margin:0 auto;
+  position:relative;z-index:1;
+}
+
+/* ===== NAV TABS ===== */
+.nav-wrapper {
+  background:white;
+  position:sticky;
+  top:0;
+  z-index:100;
+  box-shadow:0 2px 20px rgba(44,62,80,0.08);
+}
+.nav-tabs {
+  display:flex;
+  overflow-x:auto;
+  gap:0;
+  padding:0 20px;
+  scrollbar-width:none;
+}
+.nav-tabs::-webkit-scrollbar{display:none;}
+.nav-tab {
+  padding:16px 22px;
+  font-size:0.78rem;
+  font-weight:600;
+  letter-spacing:0.5px;
+  color:var(--slate-mid);
+  white-space:nowrap;
+  cursor:pointer;
+  border-bottom:3px solid transparent;
+  transition:all .25s;
+  background:none;
+  border-top:none;border-left:none;border-right:none;
+  font-family:'DM Sans',sans-serif;
+}
+.nav-tab:hover { color:var(--teal); }
+.nav-tab.active { color:var(--teal); border-bottom-color:var(--teal); }
+.nav-tab.quiz-tab { color:var(--coral); }
+.nav-tab.quiz-tab.active { border-bottom-color:var(--coral); }
+
+/* ===== MAIN CONTENT ===== */
+.content {
+  max-width:900px;
+  margin:0 auto;
+  padding:40px 20px 80px;
+}
+
+/* ===== CHAPTER PAGE ===== */
+.chapter-page { display:none; animation: fadeUp .4s ease; }
+.chapter-page.active { display:block; }
+@keyframes fadeUp {
+  from{opacity:0;transform:translateY(20px);}
+  to{opacity:1;transform:translateY(0);}
+}
+
+/* ===== CHAPTER HEADER ===== */
+.chap-header {
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:32px;
+}
+.chap-icon {
+  width:70px;height:70px;
+  border-radius:20px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2rem;
+  flex-shrink:0;
+  position:relative;
+  overflow:hidden;
+}
+.chap-icon::after {
+  content:'';
+  position:absolute;inset:0;
+  background:rgba(255,255,255,0.15);
+  border-radius:inherit;
+}
+.ci-1{background:linear-gradient(135deg,#e8b86d,#c9a84c);}
+.ci-2{background:linear-gradient(135deg,#e06c4d,#c0392b);}
+.ci-3{background:linear-gradient(135deg,#5dade2,#2980b9);}
+.ci-4{background:linear-gradient(135deg,#a29bfe,#6c5ce7);}
+.ci-5{background:linear-gradient(135deg,#55efc4,#00b894);}
+.ci-6{background:linear-gradient(135deg,#fd79a8,#e84393);}
+.ci-7{background:linear-gradient(135deg,#fab1a0,#e17055);}
+.chap-title h2 {
+  font-family:'Playfair Display',serif;
+  font-size:1.8rem;
+  font-weight:700;
+  color:var(--slate);
+}
+.chap-title p { color:var(--slate-mid); font-size:0.88rem; margin-top:4px; }
+
+/* ===== SECTION CARDS ===== */
+.section-card {
+  background:white;
+  border-radius:var(--radius);
+  padding:28px;
+  margin-bottom:20px;
+  box-shadow:var(--shadow-card);
+  border-left:4px solid transparent;
+  transition:transform .2s, box-shadow .2s;
+  position:relative;
+  overflow:hidden;
+}
+.section-card:hover {
+  transform:translateY(-2px);
+  box-shadow:0 12px 50px rgba(44,62,80,0.18);
+}
+.section-card.teal  {border-left-color:var(--teal);}
+.section-card.gold  {border-left-color:var(--gold);}
+.section-card.coral {border-left-color:var(--coral);}
+.section-card.purple{border-left-color:#6c5ce7;}
+.section-card.blue  {border-left-color:#2980b9;}
+.section-card.pink  {border-left-color:#e84393;}
+
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;
+  font-weight:700;
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+.section-title .badge {
+  background:var(--teal);
+  color:white;
+  font-size:0.65rem;
+  font-family:'DM Sans',sans-serif;
+  font-weight:600;
+  letter-spacing:1px;
+  padding:3px 9px;
+  border-radius:20px;
+  text-transform:uppercase;
+}
+.badge-gold{background:var(--gold);}
+.badge-coral{background:var(--coral);}
+.badge-purple{background:#6c5ce7;}
+.badge-blue{background:#2980b9;}
+.badge-pink{background:#e84393;}
+
+/* Grid layout for info */
+.info-grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:14px;
+  margin-top:12px;
+}
+.info-item {
+  background:var(--cream);
+  border-radius:var(--radius-sm);
+  padding:14px 16px;
+}
+.info-item .label {
+  font-size:0.68rem;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  color:var(--slate-mid);
+  font-weight:600;
+  margin-bottom:5px;
+}
+.info-item .value {
+  font-size:0.92rem;
+  font-weight:500;
+  color:var(--slate);
+}
+
+/* List styles */
+.fancy-list {
+  list-style:none;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  margin-top:10px;
+}
+.fancy-list li {
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  font-size:0.9rem;
+  line-height:1.5;
+}
+.fancy-list li::before {
+  content:'→';
+  color:var(--teal);
+  font-weight:700;
+  margin-top:1px;
+  flex-shrink:0;
+}
+.fancy-list.coral li::before{color:var(--coral);}
+.fancy-list.gold li::before{color:var(--gold);}
+.fancy-list.purple li::before{color:#6c5ce7;}
+.fancy-list.pink li::before{color:#e84393;}
+
+/* Alert boxes */
+.alert-box {
+  border-radius:var(--radius-sm);
+  padding:14px 18px;
+  margin-top:14px;
+  font-size:0.88rem;
+  font-weight:500;
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+}
+.alert-nb   {background:#fff8e1;border-left:3px solid var(--gold);color:#7a5c00;}
+.alert-star {background:#e8f8f5;border-left:3px solid var(--teal);color:#0d5c4a;}
+.alert-warn {background:#fdecea;border-left:3px solid var(--coral);color:#8b2222;}
+
+/* Formula / calcul */
+.formula-box {
+  background:var(--slate);
+  color:white;
+  border-radius:var(--radius-sm);
+  padding:16px 20px;
+  margin-top:14px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:0.85rem;
+  line-height:1.7;
+}
+.formula-box .result {
+  color:var(--gold);
+  font-weight:700;
+  font-size:1rem;
+}
+
+/* Two column */
+.two-col {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:14px;
+  margin-top:12px;
+}
+@media(max-width:600px){.two-col{grid-template-columns:1fr;}}
+
+/* Phase steps */
+.phase-steps {
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+  margin-top:12px;
+}
+.phase-step {
+  display:flex;
+  gap:14px;
+  align-items:flex-start;
+}
+.phase-num {
+  width:32px;height:32px;
+  border-radius:50%;
+  background:var(--teal);
+  color:white;
+  font-size:0.8rem;
+  font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+.phase-num.gold-bg{background:var(--gold);}
+.phase-num.coral-bg{background:var(--coral);}
+.phase-content { flex:1; }
+.phase-content strong { display:block; font-weight:600; font-size:0.9rem; margin-bottom:3px; }
+.phase-content span { font-size:0.85rem; color:var(--slate-mid); }
+
+/* Highlight stat */
+.stat-row {
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px;
+  margin-top:14px;
+}
+.stat-pill {
+  background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  color:white;
+  border-radius:30px;
+  padding:8px 18px;
+  font-size:0.83rem;
+  font-weight:600;
+}
+.stat-pill.gold-pill{background:linear-gradient(135deg,var(--gold),#e8d06a);}
+.stat-pill.coral-pill{background:linear-gradient(135deg,var(--coral),#e88a6a);}
+
+/* ===== QCM ===== */
+.qcm-section { margin-top:40px; }
+.qcm-header {
+  background:linear-gradient(135deg,var(--slate),#3d5166);
+  color:white;
+  border-radius:var(--radius);
+  padding:22px 28px;
+  margin-bottom:20px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+}
+.qcm-header .qcm-label {
+  font-size:0.7rem;
+  text-transform:uppercase;
+  letter-spacing:2px;
+  color:var(--gold-light);
+  font-weight:700;
+}
+.qcm-header h3 {
+  font-family:'Playfair Display',serif;
+  font-size:1.3rem;
+}
+.qcm-card {
+  background:white;
+  border-radius:var(--radius);
+  padding:26px;
+  margin-bottom:16px;
+  box-shadow:var(--shadow-card);
+}
+.qcm-q {
+  font-size:0.95rem;
+  font-weight:600;
+  margin-bottom:16px;
+  line-height:1.5;
+}
+.qcm-q .qnum {
+  display:inline-block;
+  background:var(--teal);
+  color:white;
+  border-radius:8px;
+  padding:2px 10px;
+  font-size:0.75rem;
+  font-weight:700;
+  margin-right:8px;
+}
+.options { display:flex; flex-direction:column; gap:8px; }
+.option {
+  border:2px solid #e8e8e8;
+  border-radius:var(--radius-sm);
+  padding:11px 16px;
+  font-size:0.88rem;
+  cursor:pointer;
+  transition:all .2s;
+  display:flex;align-items:center;gap:10px;
+  background:white;
+  text-align:left;
+  font-family:'DM Sans',sans-serif;
+  width:100%;
+}
+.option:hover { border-color:var(--teal); background:#f0fafa; }
+.option .opt-letter {
+  width:26px;height:26px;
+  border-radius:50%;
+  background:var(--cream);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;
+  font-size:0.75rem;
+  flex-shrink:0;
+  border:2px solid #ddd;
+  transition:all .2s;
+}
+.option.correct { border-color:#00b894; background:#e8faf5; }
+.option.correct .opt-letter { background:#00b894; color:white; border-color:#00b894; }
+.option.wrong { border-color:var(--coral); background:#fdecea; }
+.option.wrong .opt-letter { background:var(--coral); color:white; border-color:var(--coral); }
+.option.disabled { cursor:not-allowed; pointer-events:none; }
+
+.explication {
+  display:none;
+  margin-top:14px;
+  background:#f0fafa;
+  border-left:4px solid var(--teal);
+  border-radius:0 var(--radius-sm) var(--radius-sm) 0;
+  padding:12px 16px;
+  font-size:0.86rem;
+  color:var(--slate);
+}
+.explication.show { display:block; animation:fadeUp .3s ease; }
+.explication strong { color:var(--teal); }
+
+/* ===== QUIZ GÉNÉRAL ===== */
+.quiz-gen-header {
+  background:linear-gradient(135deg,#c0392b,var(--coral));
+  color:white;
+  border-radius:var(--radius);
+  padding:30px;
+  text-align:center;
+  margin-bottom:30px;
+}
+.quiz-gen-header h2 {
+  font-family:'Playfair Display',serif;
+  font-size:2rem;
+  margin-bottom:8px;
+}
+.quiz-gen-header p { opacity:0.85; font-size:0.9rem; }
+
+.score-board {
+  display:none;
+  background:white;
+  border-radius:var(--radius);
+  padding:30px;
+  text-align:center;
+  box-shadow:var(--shadow-card);
+  margin-top:20px;
+}
+.score-board.show { display:block; animation:fadeUp .5s ease; }
+.score-big {
+  font-family:'Playfair Display',serif;
+  font-size:4rem;
+  font-weight:900;
+  margin:10px 0;
+}
+.score-label { font-size:0.9rem; color:var(--slate-mid); margin-bottom:14px; }
+
+/* ===== CAS CLINIQUES ===== */
+.cas-card {
+  background:white;
+  border-radius:var(--radius);
+  padding:28px;
+  margin-bottom:24px;
+  box-shadow:var(--shadow-card);
+  border-top:4px solid var(--coral);
+}
+.cas-header {
+  display:flex;align-items:center;gap:12px;
+  margin-bottom:20px;
+}
+.cas-num {
+  background:var(--coral);
+  color:white;
+  width:40px;height:40px;
+  border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:1rem;
+  flex-shrink:0;
+}
+.cas-header h3 {
+  font-family:'Playfair Display',serif;
+  font-size:1.1rem;font-weight:700;
+}
+.cas-scenario {
+  background:var(--cream);
+  border-radius:var(--radius-sm);
+  padding:16px 20px;
+  font-size:0.9rem;
+  line-height:1.6;
+  margin-bottom:18px;
+  border-left:3px solid var(--gold);
+}
+.cas-question {
+  font-weight:600;
+  font-size:0.92rem;
+  margin-bottom:12px;
+  color:var(--slate);
+}
+.cas-correction {
+  display:none;
+  margin-top:14px;
+  border-radius:var(--radius-sm);
+  overflow:hidden;
+}
+.cas-correction.show { display:block; animation:fadeUp .35s ease; }
+.corr-header {
+  background:var(--teal);
+  color:white;
+  padding:10px 16px;
+  font-size:0.8rem;
+  font-weight:700;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+.corr-body {
+  background:#e8f8f5;
+  padding:16px;
+  font-size:0.88rem;
+  line-height:1.6;
+  color:var(--slate);
+}
+.btn {
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  padding:11px 22px;
+  border-radius:30px;
+  font-family:'DM Sans',sans-serif;
+  font-size:0.85rem;
+  font-weight:700;
+  cursor:pointer;
+  border:none;
+  transition:all .2s;
+  letter-spacing:0.3px;
+}
+.btn-teal { background:var(--teal); color:white; }
+.btn-teal:hover { background:var(--teal-light); transform:translateY(-1px); }
+.btn-coral { background:var(--coral); color:white; }
+.btn-coral:hover { opacity:0.88; transform:translateY(-1px); }
+.btn-gold { background:var(--gold); color:white; }
+.btn-gold:hover { opacity:0.88; }
+.btn-outline {
+  background:transparent;
+  border:2px solid var(--teal);
+  color:var(--teal);
+}
+.btn-outline:hover { background:var(--teal); color:white; }
+
+/* Progress bar */
+.progress-bar-wrap { height:6px; background:#e8e8e8; border-radius:3px; margin-top:20px; overflow:hidden; }
+.progress-bar { height:100%; background:linear-gradient(90deg,var(--teal),var(--teal-light)); border-radius:3px; transition:width .5s ease; }
+
+/* Divider */
+.divider { height:1px; background:linear-gradient(90deg,transparent,#ddd,transparent); margin:24px 0; }
+
+/* Responsive */
+@media(max-width:600px){
+  .hero{padding:40px 20px 60px;}
+  .content{padding:24px 14px 60px;}
+  .chap-icon{width:54px;height:54px;font-size:1.5rem;}
+  .chap-title h2{font-size:1.4rem;}
+  .section-card{padding:20px;}
+}
+
+/* Scroll animation */
+.scroll-reveal {
+  opacity:0;
+  transform:translateY(24px);
+  transition:opacity .5s ease, transform .5s ease;
+}
+.scroll-reveal.revealed {
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* Loader */
+.page-loader {
+  position:fixed;inset:0;
+  background:var(--slate);
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+  transition:opacity .5s ease;
+}
+.loader-inner {
+  text-align:center;
+  color:white;
+}
+.loader-ring {
+  width:60px;height:60px;
+  border:3px solid rgba(255,255,255,0.1);
+  border-top-color:var(--gold);
+  border-radius:50%;
+  animation:spin 0.8s linear infinite;
+  margin:0 auto 16px;
+}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loader-text {
+  font-family:'Playfair Display',serif;
+  font-size:1.2rem;
+  color:var(--gold-light);
+}
+
+/* Table */
+.mini-table {
+  width:100%;
+  border-collapse:collapse;
+  font-size:0.84rem;
+  margin-top:12px;
+}
+.mini-table th {
+  background:var(--slate);
+  color:white;
+  padding:8px 12px;
+  text-align:left;
+  font-weight:600;
+}
+.mini-table td {
+  padding:8px 12px;
+  border-bottom:1px solid #eee;
+}
+.mini-table tr:nth-child(even) td { background:#f7f7f7; }
+
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div class="page-loader" id="loader">
+  <div class="loader-inner">
+    <div class="loader-ring"></div>
+    <div class="loader-text">Pédiatrie · Chargement…</div>
+  </div>
+</div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">🏥 UNIFA · Pédiatrie · 5ème Année</div>
+  <h1>Fiche <span>Maître</span><br>Pédiatrie</h1>
+  <p>Toutes les leçons • QCM par chapitre • Quiz général • Cas cliniques</p>
+</div>
+
+<!-- NAV -->
+<div class="nav-wrapper">
+  <div class="nav-tabs">
+    <button class="nav-tab active" onclick="showChap('malnut')">🌿 Malnutrition</button>
+    <button class="nav-tab" onclick="showChap('fievre')">🌡 Fièvre</button>
+    <button class="nav-tab" onclick="showChap('deshy')">💧 Déshydratation</button>
+    <button class="nav-tab" onclick="showChap('vomis')">🌀 Vomissements</button>
+    <button class="nav-tab" onclick="showChap('diarr')">🔬 Diarrhée</button>
+    <button class="nav-tab" onclick="showChap('nephro')">🫀 Syndrome Néphrotique</button>
+    <button class="nav-tab" onclick="showChap('gnpia')">⚗️ GN Post-Infectieuse</button>
+    <button class="nav-tab quiz-tab" onclick="showChap('quiz')">🎯 Quiz Général</button>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ===================== CHAPITRE 1 : MALNUTRITION ===================== -->
+<div class="chapter-page active" id="chap-malnut">
+  <div class="chap-header">
+    <div class="chap-icon ci-1">🌿</div>
+    <div class="chap-title">
+      <h2>Malnutrition</h2>
+      <p>Épidémiologie • Formes cliniques • Traitement en phases</p>
+    </div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Épidémiologie <span class="badge">Mondial</span></div>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Prévalence mondiale</div><div class="value">~26% — Afrique & Caraïbes</div></div>
+      <div class="info-item"><div class="label">Enfants &lt;5 ans</div><div class="value">42,2 millions dans le monde</div></div>
+      <div class="info-item"><div class="label">Mortalité infantile</div><div class="value">45% des décès liés à la malnutrition</div></div>
+      <div class="info-item"><div class="label">Asie du Sud</div><div class="value">70% des cas mondiaux</div></div>
+    </div>
+    <div class="alert-nb">⚠️ <strong>NB :</strong> La malnutrition représente un facteur CENTRAL de mortalité infantile à travers le monde.</div>
+  </div>
+
+  <div class="section-card gold scroll-reveal">
+    <div class="section-title">Nutriments <span class="badge badge-gold">Classification</span></div>
+    <div class="two-col">
+      <div>
+        <strong style="font-size:0.85rem;color:var(--gold);display:block;margin-bottom:8px;">MACRONUTRIMENTS</strong>
+        <ul class="fancy-list gold">
+          <li><strong>Glucides</strong> — riz, pâtes (énergétiques)</li>
+          <li><strong>Lipides</strong> — huiles, graisses</li>
+          <li><strong>Protéines</strong> — viande, arachides, légumineuses (constructeurs)</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="font-size:0.85rem;color:var(--teal);display:block;margin-bottom:8px;">MICRONUTRIMENTS</strong>
+        <ul class="fancy-list">
+          <li><strong>Vitamines</strong> — A, B, C, D…</li>
+          <li><strong>Minéraux</strong> — Ca, Fe, Mg, Zn…</li>
+          <li>Retrouvés en petites quantités</li>
+          <li>Essentiels au maintien de l'équilibre</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert-star">⭐ <strong>Si pas de glucides</strong> → utilise les lipides. <strong>Si pas de lipides</strong> → utilise les protéines.</div>
+  </div>
+
+  <div class="section-card coral scroll-reveal">
+    <div class="section-title">Formes cliniques <span class="badge badge-coral">3 Types</span></div>
+    <table class="mini-table">
+      <tr><th>Forme</th><th>Description</th><th>Caractéristiques</th></tr>
+      <tr><td><strong>Marasme</strong></td><td>Malnutrition protéino-énergétique</td><td>Maigreur extrême, enfant amaigri</td></tr>
+      <tr><td><strong>Kwashiorkor</strong></td><td>Œdèmes bilatéraux</td><td>Ventre ballonné, dépigmentation cutanée</td></tr>
+      <tr><td><strong>Kwash-Marasme</strong></td><td>Association des deux</td><td>Forme mixte (la plus grave)</td></tr>
+    </table>
+    <div class="alert-warn">🔴 <strong>Diagnostic clinique !</strong> Le diagnostic de malnutrition aiguë sévère est CLINIQUE (pas besoin de biologie pour poser le diagnostic).</div>
+    <div class="alert-star">⭐ <strong>Statut nutritionnel :</strong> Apports &gt; Dépenses = Obésité | Apports &lt; Dépenses = Malnutrition</div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Indicateurs anthropométriques <span class="badge">Mesures</span></div>
+    <ul class="fancy-list">
+      <li>Poids, Taille, Âge → calculer le rapport P/T (Poids/Taille)</li>
+      <li>Rapport P/T &lt; -2 ET = malnutrition modérée</li>
+      <li>Rapport P/T &lt; -3 ET = malnutrition sévère</li>
+      <li>Rapport P/T &lt; -3 ET + Signes cliniques (œdème) → <strong>Kwashiorkor sévère</strong></li>
+    </ul>
+    <div class="alert-nb">⚠️ <strong>Malnutrition chronique</strong> (≤ -2 ET taille/âge) = reflet du passé nutritionnel. Maladies chroniques: VIH, Tuberculose, Drépanocytose.</div>
+  </div>
+
+  <div class="section-card gold scroll-reveal">
+    <div class="section-title">Traitement en phases <span class="badge badge-gold">Protocole</span></div>
+    <div class="phase-steps">
+      <div class="phase-step">
+        <div class="phase-num">1</div>
+        <div class="phase-content">
+          <strong>Phase 1 — Stabilisation (Rapide)</strong>
+          <span>Lait F75 + Antibiothérapie | Résomal (SRO spécial) + Vit A + Acide folique + Déparasitage | Durée : 1-4 jours à l'hôpital</span>
+        </div>
+      </div>
+      <div class="phase-step">
+        <div class="phase-num gold-bg">T</div>
+        <div class="phase-content">
+          <strong>Phase de Transition</strong>
+          <span>Lait F75 → F100 progressivement. Plumpy nut testé ici pour l'appétit.</span>
+        </div>
+      </div>
+      <div class="phase-step">
+        <div class="phase-num coral-bg">2</div>
+        <div class="phase-content">
+          <strong>Phase 2 — Stabilisation / Réhabilitation</strong>
+          <span>Lait F100 (200 kcal/kg/j) + Plumpy nut (500 kcal/sachet) | L'enfant mange et commence à prendre du poids | Durée : 2 à 4 semaines</span>
+        </div>
+      </div>
+    </div>
+    <div class="alert-warn">🔴 <strong>USN (Unité de Soins Nutritionnels) :</strong> Si la phase initiale se déroule en milieu scolaire, elle ne doit pas remplacer l'hôpital ! Transfert aux chirurgiens et diplopipes si nécessaire.</div>
+  </div>
+
+  <div class="section-card blue scroll-reveal">
+    <div class="section-title">Laits thérapeutiques <span class="badge badge-blue">Formules</span></div>
+    <div class="two-col">
+      <div class="info-item">
+        <div class="label">Lait F75</div>
+        <div class="value">75 kcal/100ml — Phase 1 (stabilisation)</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Lait F100</div>
+        <div class="value">100 kcal/100ml — Phase 2 (réhabilitation)</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Plumpy nut</div>
+        <div class="value">500 kcal/sachet — Phase 2 quand l'enfant mange</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Résomal</div>
+        <div class="value">Moins Na+, plus K+ que SRO → évite décompensation cardiaque</div>
+      </div>
+    </div>
+    <div class="alert-star">⭐ On peut fabriquer du Lait F75 à partir du F100 en faisant la dilution avec 2,4L d'eau.</div>
+  </div>
+
+  <div class="section-card gold scroll-reveal">
+    <div class="section-title">Calculs pratiques <span class="badge badge-gold">Exemples</span></div>
+    <div class="formula-box">
+<span style="color:#aaa;">// Enfant 10 kg — Phase 1 — Lait F75</span>
+Apport calorique = 100 kcal × 10 kg = <span class="result">1000 kcal/j</span>
+Volume lait = 130 ml/kg/j → 130 × 10 = <span class="result">1300 cc/j</span>
+Nombre repas = 8 repas toutes les 3h
+Quantité/repas = 1300 ÷ 8 = <span class="result">162,5 ml/repas</span>
+Kcal/repas = 1000 ÷ 8 = <span class="result">125 kcal/repas</span>
+
+<span style="color:#aaa;">// Enfant 10 kg — Phase 2 — F100 + Plumpy nut</span>
+Apport = 200 kcal/kg → 200 × 10 = <span class="result">2000 kcal/j</span>
+1 sachet Plumpy nut = 500 kcal → Reste = <span class="result">1500 kcal de lait</span>
+Lait F100 = 100 kcal/100ml → 1500 ml de lait
+1500 ml ÷ 6 repas = <span class="result">250 ml de lait/4h</span>
+
+<span style="color:#aaa;">// Enfant 5 kg — Phase 2</span>
+Volume/repas = 130 × 5 = 650 cc/j ÷ 8 repas = <span class="result">81,25 ml/repas</span>
+    </div>
+    <div class="alert-warn">🔴 <strong>Tout enfant en hypothermie</strong> → rechercher systématiquement l'hypoglycémie ! Prise de T° toutes les 30 min.</div>
+    <div class="alert-nb">⚠️ Vitamine A donnée à l'enfant malnutri car elle joue un rôle dans la santé cutanée, les muqueuses et la vision. <strong>Ne PAS donner à un enfant ordinaire.</strong></div>
+  </div>
+
+  <!-- QCM MALNUTRITION -->
+  <div class="qcm-section">
+    <div class="qcm-header">
+      <div>
+        <div class="qcm-label">Évaluation</div>
+        <h3>QCM — Malnutrition</h3>
+      </div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q1</span> Quel lait est utilisé en Phase 1 (stabilisation) de la malnutrition sévère ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','q1')"><span class="opt-letter">A</span> Lait F100</button>
+        <button class="option" onclick="chkOpt(this,'correct','q1')"><span class="opt-letter">B</span> Lait F75</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q1')"><span class="opt-letter">C</span> Plumpy nut</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q1')"><span class="opt-letter">D</span> Résomal seul</button>
+      </div>
+      <div class="explication" id="expl-q1"><strong>✅ Réponse B — Lait F75</strong> : En Phase 1, on utilise le F75 (75 kcal/100ml) car l'enfant ne peut pas encore tolérer une charge calorique élevée. Le F100 est réservé à la Phase 2.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q2</span> Pourquoi utilise-t-on le Résomal au lieu du SRO classique chez l'enfant malnutri ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','q2')"><span class="opt-letter">A</span> Car il contient plus de sodium</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q2')"><span class="opt-letter">B</span> Car il est moins cher</button>
+        <button class="option" onclick="chkOpt(this,'correct','q2')"><span class="opt-letter">C</span> Car il contient moins de Na et plus de K, réduisant le risque de décompensation cardiaque</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q2')"><span class="opt-letter">D</span> Car il n'a pas de glucose</button>
+      </div>
+      <div class="explication" id="expl-q2"><strong>✅ Réponse C</strong> : Le Résomal a moins de sodium et plus de potassium que le SRO. Chez un malnutri, trop de sodium peut provoquer une décompensation cardiaque. De plus, le Résomal contient plus de glucose pour combattre l'hypoglycémie.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q3</span> Qu'est-ce que le Kwashiorkor ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','q3')"><span class="opt-letter">A</span> Une maigreur extrême sans œdème</button>
+        <button class="option" onclick="chkOpt(this,'correct','q3')"><span class="opt-letter">B</span> Une malnutrition protéino-énergétique avec œdèmes bilatéraux</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q3')"><span class="opt-letter">C</span> Une diarrhée chronique</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q3')"><span class="opt-letter">D</span> Une carence en vitamine A uniquement</button>
+      </div>
+      <div class="explication" id="expl-q3"><strong>✅ Réponse B</strong> : Le Kwashiorkor est caractérisé par des œdèmes bilatéraux (signe du godet), ventre ballonné, et souvent dépigmentation cutanée. Le diagnostic est clinique.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q4</span> Un enfant de 10 kg en Phase 1 reçoit du lait F75. Quelle quantité par repas (8 repas/j) ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','q4')"><span class="opt-letter">A</span> 100 ml</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q4')"><span class="opt-letter">B</span> 200 ml</button>
+        <button class="option" onclick="chkOpt(this,'correct','q4')"><span class="opt-letter">C</span> 162,5 ml</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q4')"><span class="opt-letter">D</span> 250 ml</button>
+      </div>
+      <div class="explication" id="expl-q4"><strong>✅ Réponse C</strong> : 130 ml/kg × 10 kg = 1300 cc/j ÷ 8 repas = <strong>162,5 ml/repas</strong>. Apport calorique : 100 kcal × 10 = 1000 kcal ÷ 8 = 125 kcal/repas.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q5</span> Quel signe doit être systématiquement recherché chez tout enfant en hypothermie ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','q5')"><span class="opt-letter">A</span> Hyperglycémie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q5')"><span class="opt-letter">B</span> Déshydratation sévère</button>
+        <button class="option" onclick="chkOpt(this,'correct','q5')"><span class="opt-letter">C</span> Hypoglycémie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','q5')"><span class="opt-letter">D</span> Bradycardie</button>
+      </div>
+      <div class="explication" id="expl-q5"><strong>✅ Réponse C — Hypoglycémie</strong> : Tout enfant en hypothermie = chercher l'hypoglycémie ! Et prendre la température toutes les 30 min.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHAPITRE 2 : FIÈVRE ===================== -->
+<div class="chapter-page" id="chap-fievre">
+  <div class="chap-header">
+    <div class="chap-icon ci-2">🌡</div>
+    <div class="chap-title">
+      <h2>Fièvre</h2>
+      <p>Définitions • Mécanismes • Mesures • Traitement • Convulsions fébriles</p>
+    </div>
+  </div>
+
+  <div class="section-card coral scroll-reveal">
+    <div class="section-title">Définitions <span class="badge badge-coral">Températures clés</span></div>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Température normale</div><div class="value">37°C</div></div>
+      <div class="info-item"><div class="label">Fièvre (rectale)</div><div class="value">≥ 38°C</div></div>
+      <div class="info-item"><div class="label">Fièvre (axillaire)</div><div class="value">≥ 38,5°C</div></div>
+      <div class="info-item"><div class="label">Hypothermie (rectale)</div><div class="value">&lt; 35°C</div></div>
+      <div class="info-item"><div class="label">Hypothermie (centrale)</div><div class="value">&lt; 34,5°C</div></div>
+    </div>
+    <div class="alert-star">⭐ La fièvre = 1er signe d'une pathologie banale ou sévère. C'est <strong>le signe d'une pathologie sous-jacente</strong>.</div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Mécanismes de la fièvre <span class="badge">3 Voies</span></div>
+    <div class="phase-steps">
+      <div class="phase-step">
+        <div class="phase-num">1</div>
+        <div class="phase-content">
+          <strong>Voie des Cytokines</strong>
+          <span>Pénétration antigène → Cytokines → OVLT → Prostaglandines → Activation des mécanismes thermorégulateurs → <strong>Fièvre</strong></span>
+        </div>
+      </div>
+      <div class="phase-step">
+        <div class="phase-num">2</div>
+        <div class="phase-content">
+          <strong>Voie des Cellules de Küpffer</strong>
+          <span>Cellules Küpffer (foie) → Prostaglandines → Activation mécanismes thermorégulateurs → <strong>Fièvre</strong></span>
+        </div>
+      </div>
+      <div class="phase-step">
+        <div class="phase-num">3</div>
+        <div class="phase-content">
+          <strong>Voies ascendantes sensibles</strong>
+          <span>Voies ascendantes sensibles à la prostaglandine → Activation mécanismes thermorégulateurs → <strong>Fièvre</strong></span>
+        </div>
+      </div>
+    </div>
+    <div class="alert-nb">⚠️ Au niveau de l'organisme, les pertes de chaleur (Thermolyse) se font surtout par <strong>Évaporation</strong>. Centre thermorégulateur → Thermolyse (vasodilatation, transpiration).</div>
+  </div>
+
+  <div class="section-card gold scroll-reveal">
+    <div class="section-title">Thermorégulation <span class="badge badge-gold">Physio</span></div>
+    <div class="two-col">
+      <div>
+        <strong style="font-size:0.85rem;color:var(--teal);display:block;margin-bottom:8px;">↓ Température</strong>
+        <ul class="fancy-list">
+          <li>Thermorécepteurs périphériques → Centre thermorégulateur → <strong>Thermogenèse</strong> (vasoconstriction)</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="font-size:0.85rem;color:var(--coral);display:block;margin-bottom:8px;">↑ Température</strong>
+        <ul class="fancy-list coral">
+          <li>Thermorécepteurs périphériques → Centre thermorégulateur → <strong>Thermolyse</strong> (vasodilatation, transpiration)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card blue scroll-reveal">
+    <div class="section-title">Mesures de température <span class="badge badge-blue">Méthodes</span></div>
+    <div class="phase-steps">
+      <div class="phase-step">
+        <div class="phase-num">1</div>
+        <div class="phase-content">
+          <strong>Thermomètre numérique</strong>
+          <span>Rectale / Axillaire / Buccale — Thermomètre à usage <strong>personnel</strong></span>
+        </div>
+      </div>
+      <div class="phase-step">
+        <div class="phase-num">2</div>
+        <div class="phase-content">
+          <strong>Thermomètre tympanique</strong>
+          <span>Embouts à usage unique (jeter l'embout après chaque utilisation). Proche de la température centrale.</span>
+        </div>
+      </div>
+      <div class="phase-step">
+        <div class="phase-num">3</div>
+        <div class="phase-content">
+          <strong>Thermomètre temporal/frontal</strong>
+          <span>Non invasif, pratique</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card coral scroll-reveal">
+    <div class="section-title">Traitement de la fièvre <span class="badge badge-coral">Symptomatique</span></div>
+    <div class="two-col">
+      <div>
+        <strong style="font-size:0.85rem;display:block;margin-bottom:8px;">Moyens physiques</strong>
+        <ul class="fancy-list coral">
+          <li>Aération de la pièce</li>
+          <li>Déshabiller l'enfant</li>
+          <li>Compresses froides / Bains tièdes</li>
+          <li>Réhydratation</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="font-size:0.85rem;display:block;margin-bottom:8px;">Moyens médicamenteux</strong>
+        <ul class="fancy-list">
+          <li><strong>Paracétamol</strong> = médicament de CHOIX</li>
+          <li>Dose : 15 mg/kg/prise</li>
+          <li>Tout drépanocytaire qui chauffe → donner</li>
+        </ul>
+      </div>
+    </div>
+    <div class="formula-box">
+<span style="color:#aaa;">// Calcul Paracétamol — Enfant 10 kg</span>
+<span style="color:#aaa;">// Sirop : 120 mg pour 5 ml</span>
+Qtité = 10 × 15 mg = <span class="result">150 mg</span>
+En ml → 120 mg = 5 ml | 150 mg = x
+x = (150 × 5) ÷ 120 = <span class="result">6,25 ml ≈ 6 ml</span>
+    </div>
+  </div>
+
+  <div class="section-card purple scroll-reveal">
+    <div class="section-title">Convulsions fébriles <span class="badge badge-purple">Urgence</span></div>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Type</div><div class="value">Simple (6 mois à 5 ans, &lt;15 min, sans récidive)</div></div>
+      <div class="info-item"><div class="label">1ère règle</div><div class="value">D'abord éliminer une méningite !</div></div>
+    </div>
+    <strong style="display:block;margin:14px 0 8px;font-size:0.88rem;">Étiologies :</strong>
+    <ul class="fancy-list purple">
+      <li>Syndrome grippal</li>
+      <li>Otite</li>
+      <li>Pneumonie</li>
+      <li>Et d'autres pathologies infectieuses</li>
+    </ul>
+  </div>
+
+  <!-- QCM FIÈVRE -->
+  <div class="qcm-section">
+    <div class="qcm-header"><div><div class="qcm-label">Évaluation</div><h3>QCM — Fièvre</h3></div></div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q1</span> La fièvre est définie (prise rectale) à partir de quelle température ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','fq1')"><span class="opt-letter">A</span> 37,5°C</button>
+        <button class="option" onclick="chkOpt(this,'correct','fq1')"><span class="opt-letter">B</span> 38°C</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq1')"><span class="opt-letter">C</span> 38,5°C</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq1')"><span class="opt-letter">D</span> 39°C</button>
+      </div>
+      <div class="explication" id="expl-fq1"><strong>✅ Réponse B</strong> : Fièvre (prise rectale) ≥ 38°C. Axillaire : ≥ 38,5°C. Température normale = 37°C.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q2</span> Quel est le médicament de choix dans le traitement symptomatique de la fièvre ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','fq2')"><span class="opt-letter">A</span> Ibuprofène</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq2')"><span class="opt-letter">B</span> Aspirine</button>
+        <button class="option" onclick="chkOpt(this,'correct','fq2')"><span class="opt-letter">C</span> Paracétamol</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq2')"><span class="opt-letter">D</span> Amoxicilline</button>
+      </div>
+      <div class="explication" id="expl-fq2"><strong>✅ Réponse C — Paracétamol</strong> : C'est le médicament de 1er choix. Dose : 15 mg/kg/prise.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q3</span> Par quelle voie se font principalement les pertes de chaleur (thermolyse) au niveau de l'organisme ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','fq3')"><span class="opt-letter">A</span> Conduction</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq3')"><span class="opt-letter">B</span> Radiation</button>
+        <button class="option" onclick="chkOpt(this,'correct','fq3')"><span class="opt-letter">C</span> Évaporation</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq3')"><span class="opt-letter">D</span> Convection</button>
+      </div>
+      <div class="explication" id="expl-fq3"><strong>✅ Réponse C — Évaporation</strong> : C'est la principale voie de thermolyse (transpiration, vapeur d'eau).</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q4</span> Avant de poser un diagnostic de convulsions fébriles simples, quelle pathologie faut-il d'abord éliminer ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','fq4')"><span class="opt-letter">A</span> Épilepsie</button>
+        <button class="option" onclick="chkOpt(this,'correct','fq4')"><span class="opt-letter">B</span> Méningite</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq4')"><span class="opt-letter">C</span> Anémie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq4')"><span class="opt-letter">D</span> Paludisme cérébral</button>
+      </div>
+      <div class="explication" id="expl-fq4"><strong>✅ Réponse B — Méningite</strong> : Il faut TOUJOURS d'abord éliminer une méningite avant de conclure à des convulsions fébriles simples.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q5</span> Un enfant de 10 kg a de la fièvre. Le paracétamol est dosé à 120 mg/5ml. Quelle dose en ml donner (15 mg/kg) ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','fq5')"><span class="opt-letter">A</span> 5 ml</button>
+        <button class="option" onclick="chkOpt(this,'correct','fq5')"><span class="opt-letter">B</span> 6 ml</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq5')"><span class="opt-letter">C</span> 8 ml</button>
+        <button class="option" onclick="chkOpt(this,'wrong','fq5')"><span class="opt-letter">D</span> 10 ml</button>
+      </div>
+      <div class="explication" id="expl-fq5"><strong>✅ Réponse B — 6 ml</strong> : 10 × 15 = 150 mg. Si 120 mg = 5 ml, alors 150 mg = (150×5)÷120 = 6,25 ml ≈ 6 ml.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHAPITRE 3 : DÉSHYDRATATION ===================== -->
+<div class="chapter-page" id="chap-deshy">
+  <div class="chap-header">
+    <div class="chap-icon ci-3">💧</div>
+    <div class="chap-title">
+      <h2>Déshydratation</h2>
+      <p>Signes cliniques • Règle des 10% • Calculs de réhydratation</p>
+    </div>
+  </div>
+
+  <div class="section-card blue scroll-reveal">
+    <div class="section-title">Signes à vérifier <span class="badge badge-blue">Clinique</span></div>
+    <ul class="fancy-list">
+      <li>Fontanelle antérieure (déprimée ?)</li>
+      <li>Excavation orbitaire (yeux enfoncés)</li>
+      <li>Larmes absentes (quand le bébé pleure)</li>
+      <li>Signe du pli cutané persistant</li>
+      <li>Si l'enfant fait pipi → bon signe de réhydratation</li>
+    </ul>
+    <div class="alert-nb">⚠️ La majeure partie du poids de l'enfant est composée d'eau. L'immaturité rénale = facile de concentrer l'urine = déshydratation rapide.</div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Règle des 10% (Holliday-Segar) <span class="badge">Calcul clé</span></div>
+    <div class="formula-box">
+<span style="color:#aaa;">// Besoins hydriques journaliers (Holliday)</span>
+Enfant 0-10 kg  → <span class="result">100 ml/kg/j</span>
+Enfant 10-20 kg → <span class="result">1000 ml + 50 ml/kg au-delà de 10 kg</span>
+Enfant >20 kg   → <span class="result">1500 ml + 20 ml/kg au-delà de 20 kg</span>
+
+<span style="color:#aaa;">// Exemple : Enfant 20 kg</span>
+10 × 100 ml = 1000 ml
+10 × 50 ml  = 500 ml
+Besoin total = <span class="result">1500 ml/j → 62,5 ml/h</span>
+
+<span style="color:#aaa;">// Exemple : Enfant 25 kg</span>
+= 1500 + 5×20 = <span class="result">1600 ml/j → 66,6 ml/h</span>
+
+<span style="color:#aaa;">// Exemple : Enfant 30 kg</span>
+= 1500 + 10×20 = <span class="result">1700 ml/j</span>
+
+<span style="color:#aaa;">// Exemple : Enfant 40 kg</span>
+= 1500 + 20×20 = <span class="result">1900 ml/j → 79,1 ml/h</span>
+    </div>
+  </div>
+
+  <div class="section-card coral scroll-reveal">
+    <div class="section-title">Déshydratation sévère <span class="badge badge-coral">Urgence</span></div>
+    <ul class="fancy-list coral">
+      <li>Enfant déshydraté sévère + Vomissements → <strong>Sonde Naso-Gastrique (SNG)</strong></li>
+      <li>Troubles neurologiques + difficulté à trouver une veine → <strong>Voie intra-osseuse</strong></li>
+      <li>Déshydratation sévère à l'hôpital → pose une sonde nasogastrique</li>
+    </ul>
+    <div class="alert-nb">⚠️ La réhydratation orale est <strong>TOUJOURS la meilleure</strong> option quand c'est possible.</div>
+  </div>
+
+  <div class="section-card gold scroll-reveal">
+    <div class="section-title">Examens bactériologiques <span class="badge badge-gold">Infections urinaires</span></div>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Bandelette urinaire</div><div class="value">Moins de 6 semaines</div></div>
+      <div class="info-item"><div class="label">ECBU</div><div class="value">Si BU positive → réaliser ECBU. Dès 1 mois (pas de BU &lt; 1 mois)</div></div>
+    </div>
+  </div>
+
+  <!-- QCM DÉSHYDRATATION -->
+  <div class="qcm-section">
+    <div class="qcm-header"><div><div class="qcm-label">Évaluation</div><h3>QCM — Déshydratation</h3></div></div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q1</span> Selon la règle d'Holliday, quel est le besoin hydrique d'un enfant de 20 kg ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','dq1')"><span class="opt-letter">A</span> 1000 ml/j</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq1')"><span class="opt-letter">B</span> 1200 ml/j</button>
+        <button class="option" onclick="chkOpt(this,'correct','dq1')"><span class="opt-letter">C</span> 1500 ml/j</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq1')"><span class="opt-letter">D</span> 2000 ml/j</button>
+      </div>
+      <div class="explication" id="expl-dq1"><strong>✅ Réponse C</strong> : 10×100 + 10×50 = 1000 + 500 = <strong>1500 ml/j</strong> soit 62,5 ml/h.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q2</span> Quel signe N'EST PAS un signe de déshydratation chez le nourrisson ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','dq2')"><span class="opt-letter">A</span> Fontanelle déprimée</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq2')"><span class="opt-letter">B</span> Larmes absentes quand l'enfant pleure</button>
+        <button class="option" onclick="chkOpt(this,'correct','dq2')"><span class="opt-letter">C</span> Fontanelle bombante</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq2')"><span class="opt-letter">D</span> Excavation orbitaire</button>
+      </div>
+      <div class="explication" id="expl-dq2"><strong>✅ Réponse C</strong> : La fontanelle bombante est un signe d'hypertension intracrânienne, PAS de déshydratation. La déshydratation provoque une fontanelle DÉPRIMÉE (creuse).</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q3</span> Quelle est la meilleure méthode de réhydratation selon les notes ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','dq3')"><span class="opt-letter">A</span> Voie intraveineuse</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq3')"><span class="opt-letter">B</span> Voie intraosseuse</button>
+        <button class="option" onclick="chkOpt(this,'correct','dq3')"><span class="opt-letter">C</span> Réhydratation orale</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq3')"><span class="opt-letter">D</span> Sonde nasogastrique</button>
+      </div>
+      <div class="explication" id="expl-dq3"><strong>✅ Réponse C</strong> : La réhydratation orale est toujours la meilleure option quand c'est possible.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q4</span> Quand utilise-t-on la bandelette urinaire pour dépister une infection urinaire ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','dq4')"><span class="opt-letter">A</span> À tout âge</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq4')"><span class="opt-letter">B</span> Après 1 an</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq4')"><span class="opt-letter">C</span> Après 6 mois</button>
+        <button class="option" onclick="chkOpt(this,'correct','dq4')"><span class="opt-letter">D</span> Moins de 6 semaines</button>
+      </div>
+      <div class="explication" id="expl-dq4"><strong>✅ Réponse D</strong> : Bandelette urinaire = moins de 6 semaines. Si BU positive → ECBU. ECBU = dès 1 mois (pas de BU avant 1 mois).</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q5</span> Un enfant de 40 kg : quel est son besoin hydrique journalier (Holliday) ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','dq5')"><span class="opt-letter">A</span> 1500 ml/j</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq5')"><span class="opt-letter">B</span> 1700 ml/j</button>
+        <button class="option" onclick="chkOpt(this,'correct','dq5')"><span class="opt-letter">C</span> 1900 ml/j</button>
+        <button class="option" onclick="chkOpt(this,'wrong','dq5')"><span class="opt-letter">D</span> 2200 ml/j</button>
+      </div>
+      <div class="explication" id="expl-dq5"><strong>✅ Réponse C</strong> : 1500 + (40-20)×20 = 1500 + 400 = <strong>1900 ml/j</strong> → 79,1 ml/h.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHAPITRE 4 : VOMISSEMENTS ===================== -->
+<div class="chapter-page" id="chap-vomis">
+  <div class="chap-header">
+    <div class="chap-icon ci-4">🌀</div>
+    <div class="chap-title">
+      <h2>Vomissements</h2>
+      <p>Classification • Étiologies • Sténose du pylore • Traitement</p>
+    </div>
+  </div>
+
+  <div class="section-card purple scroll-reveal">
+    <div class="section-title">Classification <span class="badge badge-purple">Durée</span></div>
+    <div class="two-col">
+      <div class="info-item">
+        <div class="label">Vomissements aigus</div>
+        <div class="value">Occasionnels, début brutal, &lt;5 jours</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Vomissements chroniques</div>
+        <div class="value">&gt;5 jours — chercher une cause sous-jacente</div>
+      </div>
+    </div>
+    <div class="alert-star">⭐ <strong>1ère cause</strong> de vomissements en pédiatrie = Syndrome infectieux (vomissements aigus)</div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Étiologies <span class="badge">3 Sphères</span></div>
+    <ul class="fancy-list">
+      <li><strong>Sphère ORL</strong> — otite, angine, rhinite</li>
+      <li><strong>Génito-urinaire</strong> — infection urinaire (ECBU !)</li>
+      <li><strong>Respiratoire</strong> — pneumonie, bronchiolite</li>
+      <li><strong>Fièvre + Vomissements</strong> = 1ère cause infectieuse</li>
+      <li>En cas de vomissements chroniques → éliminer d'abord les erreurs diététiques</li>
+    </ul>
+    <div class="alert-warn">🔴 <strong>Seule urgence symptomatologique</strong> en cas de vomissements : la déshydratation aiguë !</div>
+  </div>
+
+  <div class="section-card gold scroll-reveal">
+    <div class="section-title">Régurgitations vs Vomissements <span class="badge badge-gold">Distinction</span></div>
+    <div class="two-col">
+      <div class="info-item">
+        <div class="label">Régurgitations</div>
+        <div class="value">Pas de contraction des muscles abdominaux. Passage sans effort du canal pyloro-duodénal.</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Vomissements</div>
+        <div class="value">Contraction active + effort. Retour du contenu intestinal.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card coral scroll-reveal">
+    <div class="section-title">Sténose Hypertrophique du Pylore <span class="badge badge-coral">Chirurgie</span></div>
+    <ul class="fancy-list coral">
+      <li>Enfant de 2 mois à 2 ans avec vomissements, douleurs abdominales, refus du biberon</li>
+      <li>Vomissements en <strong>jets abondants</strong> (belles en geysers)</li>
+      <li>Hypertroph‌ie du muscle pylorique</li>
+      <li>Prise en charge : <strong>Pylorotomie (Ramstedt)</strong></li>
+    </ul>
+    <div class="alert-star">⭐ Toujours penser au syndrome de Mallory-Weiss en cas de vomissements sanguinolents (déchirure de l'œsophage/estomac).</div>
+  </div>
+
+  <!-- QCM VOMISSEMENTS -->
+  <div class="qcm-section">
+    <div class="qcm-header"><div><div class="qcm-label">Évaluation</div><h3>QCM — Vomissements</h3></div></div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q1</span> Quelle est la 1ère cause de vomissements en pédiatrie ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','vq1')"><span class="opt-letter">A</span> Sténose du pylore</button>
+        <button class="option" onclick="chkOpt(this,'correct','vq1')"><span class="opt-letter">B</span> Syndrome infectieux</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq1')"><span class="opt-letter">C</span> Erreurs diététiques</span></button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq1')"><span class="opt-letter">D</span> Reflux gastro-œsophagien</button>
+      </div>
+      <div class="explication" id="expl-vq1"><strong>✅ Réponse B</strong> : La 1ère cause de vomissements aigus en pédiatrie est le syndrome infectieux.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q2</span> Quelle est la seule urgence symptomatologique dans les vomissements ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','vq2')"><span class="opt-letter">A</span> Hémorragie digestive</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq2')"><span class="opt-letter">B</span> Aspiration bronchique</button>
+        <button class="option" onclick="chkOpt(this,'correct','vq2')"><span class="opt-letter">C</span> Déshydratation aiguë</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq2')"><span class="opt-letter">D</span> Alcalose métabolique</button>
+      </div>
+      <div class="explication" id="expl-vq2"><strong>✅ Réponse C</strong> : La déshydratation aiguë est la seule urgence symptomatologique dans les vomissements.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q3</span> La sténose hypertrophique du pylore se manifeste par des vomissements en :</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'correct','vq3')"><span class="opt-letter">A</span> Jets abondants / geysers</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq3')"><span class="opt-letter">B</span> Vomissements bilieux</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq3')"><span class="opt-letter">C</span> Vomissements sanglants</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq3')"><span class="opt-letter">D</span> Régurgitations douces</button>
+      </div>
+      <div class="explication" id="expl-vq3"><strong>✅ Réponse A</strong> : Vomissements en jets abondants (geysers). Le pylore hypertrophié bloque le passage → sortie violente.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q4</span> Quelle différence fondamentale entre régurgitations et vomissements ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','vq4')"><span class="opt-letter">A</span> Les régurgitations sont toujours pathologiques</button>
+        <button class="option" onclick="chkOpt(this,'correct','vq4')"><span class="opt-letter">B</span> Les régurgitations n'ont pas de contraction abdominale active</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq4')"><span class="opt-letter">C</span> Les vomissements sont toujours bilieux</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq4')"><span class="opt-letter">D</span> Ils sont identiques sur le plan clinique</button>
+      </div>
+      <div class="explication" id="expl-vq4"><strong>✅ Réponse B</strong> : Régurgitations = passage passif sans contraction abdominale. Vomissements = contraction active des muscles abdominaux.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q5</span> Quelles sont les 3 sphères d'étiologies de vomissements à explorer ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','vq5')"><span class="opt-letter">A</span> Cardiaque, neurologique, digestive</button>
+        <button class="option" onclick="chkOpt(this,'correct','vq5')"><span class="opt-letter">B</span> ORL, génito-urinaire, respiratoire</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq5')"><span class="opt-letter">C</span> Hépatique, pancréatique, rénale</button>
+        <button class="option" onclick="chkOpt(this,'wrong','vq5')"><span class="opt-letter">D</span> Cutanée, osseux, endocrine</button>
+      </div>
+      <div class="explication" id="expl-vq5"><strong>✅ Réponse B</strong> : Les 3 sphères = ORL (otite, angine), génito-urinaire (infection urinaire), respiratoire (pneumonie).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHAPITRE 5 : DIARRHÉE ===================== -->
+<div class="chapter-page" id="chap-diarr">
+  <div class="chap-header">
+    <div class="chap-icon ci-5">🔬</div>
+    <div class="chap-title">
+      <h2>Diarrhée aiguë & Déshydratation</h2>
+      <p>Types • Physiopathologie • SHU • Traitement</p>
+    </div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Définition & Types <span class="badge">3 Mécanismes</span></div>
+    <ul class="fancy-list">
+      <li>La diarrhée est en soi <strong>un symptôme</strong></li>
+      <li><strong>Diarrhée sécrétoire</strong> — augmentation des sécrétions intestinales</li>
+      <li><strong>Diarrhée invasive</strong> — invasion de la muqueuse</li>
+      <li><strong>Diarrhée motrice</strong> — transit accéléré (selles fréquentes)</li>
+    </ul>
+    <div class="info-grid" style="margin-top:14px;">
+      <div class="info-item"><div class="label">Diarrhée liquidienne</div><div class="value">Caractère aqueux, en quantité</div></div>
+      <div class="info-item"><div class="label">Diarrhée invasive</div><div class="value">Glaires sanguinolentes (mucus + sang)</div></div>
+      <div class="info-item"><div class="label">Diarrhée motrice</div><div class="value">Selles fréquentes / en quantité</div></div>
+    </div>
+  </div>
+
+  <div class="section-card gold scroll-reveal">
+    <div class="section-title">Clinique de la déshydratation <span class="badge badge-gold">7 Signes</span></div>
+    <ul class="fancy-list gold">
+      <li>Enfant déshydraté, septique</li>
+      <li>Excavation orbitaire</li>
+      <li>Contrôle bullale sèche (lèvres)</li>
+      <li>Regard somnolent</li>
+      <li>Dépression de la fontanelle (palpable)</li>
+      <li>Pli cutané persistant</li>
+      <li>Si l'enfant fait pipi → bon signe</li>
+    </ul>
+  </div>
+
+  <div class="section-card coral scroll-reveal">
+    <div class="section-title">SHU — Syndrome Hémolytique et Urémique <span class="badge badge-coral">Triade</span></div>
+    <div class="stat-row">
+      <div class="stat-pill coral-pill">1. Insuffisance rénale</div>
+      <div class="stat-pill coral-pill">2. Anémie</div>
+      <div class="stat-pill coral-pill">3. Thrombopénie</div>
+    </div>
+    <div class="alert-warn">🔴 Tout enfant fébrile avec des selles glairosanguinolentes → d'abord éliminer la <strong>Shigellose</strong>. Si Shigellose → antibiotique systématique.</div>
+    <div class="alert-nb">⚠️ Diarrhée parentérale = augmentation du transit en dehors de l'intestin (ORL, urinaire). En cas de diarrhée chez les nourrissons, ne PAS arrêter l'allaitement.</div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Compartiments hydriques <span class="badge">Physiologie</span></div>
+    <div class="two-col">
+      <div class="info-item">
+        <div class="label">Milieu Extracellulaire</div>
+        <div class="value">Sodium (Na+) — plasma et interstitiel</div>
+      </div>
+      <div class="info-item">
+        <div class="label">Milieu Intracellulaire</div>
+        <div class="value">Eau (H₂O) — intérieur des cellules</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QCM DIARRHÉE -->
+  <div class="qcm-section">
+    <div class="qcm-header"><div><div class="qcm-label">Évaluation</div><h3>QCM — Diarrhée</h3></div></div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q1</span> La triade du SHU (Syndrome Hémolytique et Urémique) comprend :</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','diaq1')"><span class="opt-letter">A</span> Fièvre, anémie, anurie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq1')"><span class="opt-letter">B</span> HTA, glomérulonéphrite, thrombopénie</button>
+        <button class="option" onclick="chkOpt(this,'correct','diaq1')"><span class="opt-letter">C</span> Insuffisance rénale, anémie, thrombopénie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq1')"><span class="opt-letter">D</span> Diarrhée, vomissements, déshydratation</button>
+      </div>
+      <div class="explication" id="expl-diaq1"><strong>✅ Réponse C</strong> : SHU = triade : Insuffisance rénale + Anémie + Thrombopénie.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q2</span> Quelle bactérie est souvent responsable de diarrhée glairosanguinolente nécessitant un antibiotique systématique ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','diaq2')"><span class="opt-letter">A</span> Salmonella</button>
+        <button class="option" onclick="chkOpt(this,'correct','diaq2')"><span class="opt-letter">B</span> Shigella</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq2')"><span class="opt-letter">C</span> E. coli</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq2')"><span class="opt-letter">D</span> Staphylococcus</button>
+      </div>
+      <div class="explication" id="expl-diaq2"><strong>✅ Réponse B — Shigellose</strong> : En cas de selles glairosanguinolentes fébriles → éliminer shigellose. Si confirmée → antibiotique systématique.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q3</span> La diarrhée sécrétoire est caractérisée par :</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'correct','diaq3')"><span class="opt-letter">A</span> Augmentation des sécrétions intestinales</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq3')"><span class="opt-letter">B</span> Invasion de la muqueuse intestinale</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq3')"><span class="opt-letter">C</span> Selles sanglantes</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq3')"><span class="opt-letter">D</span> Transit hyper-lent</button>
+      </div>
+      <div class="explication" id="expl-diaq3"><strong>✅ Réponse A</strong> : Sécrétoire = augmentation des sécrétions. Invasive = invasion muqueuse. Motrice = accélération du transit.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q4</span> En cas de diarrhée chez un nourrisson allaité, que doit-on faire ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','diaq4')"><span class="opt-letter">A</span> Arrêter immédiatement l'allaitement</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq4')"><span class="opt-letter">B</span> Donner uniquement du SRO</button>
+        <button class="option" onclick="chkOpt(this,'correct','diaq4')"><span class="opt-letter">C</span> Ne PAS arrêter l'allaitement</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq4')"><span class="opt-letter">D</span> Passer au lait artificiel</button>
+      </div>
+      <div class="explication" id="expl-diaq4"><strong>✅ Réponse C</strong> : On ne doit PAS arrêter l'allaitement. Il protège l'enfant et favorise la guérison.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q5</span> Quel est le principal cation du milieu extracellulaire ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','diaq5')"><span class="opt-letter">A</span> Potassium (K+)</button>
+        <button class="option" onclick="chkOpt(this,'correct','diaq5')"><span class="opt-letter">B</span> Sodium (Na+)</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq5')"><span class="opt-letter">C</span> Calcium (Ca2+)</button>
+        <button class="option" onclick="chkOpt(this,'wrong','diaq5')"><span class="opt-letter">D</span> Magnésium (Mg2+)</button>
+      </div>
+      <div class="explication" id="expl-diaq5"><strong>✅ Réponse B — Sodium</strong> : Na+ est le principal cation extracellulaire. K+ est le principal cation intracellulaire.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHAPITRE 6 : SYNDROME NÉPHROTIQUE ===================== -->
+<div class="chapter-page" id="chap-nephro">
+  <div class="chap-header">
+    <div class="chap-icon ci-6">🫀</div>
+    <div class="chap-title">
+      <h2>Syndrome Néphrotique (SN)</h2>
+      <p>Critères biologiques • Traitement • Complications</p>
+    </div>
+  </div>
+
+  <div class="section-card pink scroll-reveal">
+    <div class="section-title">Définition & Critères biologiques <span class="badge badge-pink">SN</span></div>
+    <div class="info-grid">
+      <div class="info-item"><div class="label">Protéinurie</div><div class="value">Rapport protéinurie/créatininurie élevé</div></div>
+      <div class="info-item"><div class="label">Hypoalbuminémie</div><div class="value">&lt; 30 g/L (baisse taux d'albumine)</div></div>
+      <div class="info-item"><div class="label">Hypoprotidémie</div><div class="value">Baisse du taux de protéines sanguines</div></div>
+    </div>
+    <div class="alert-nb">⚠️ <strong>Seul signe clinique</strong> du SN = l'<strong>œdème</strong>. Dans le SN, la 1ère manifestation peut être une complication (dyspnée, fièvre...).</div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Pression oncotique & Physiopathologie <span class="badge">Patho</span></div>
+    <ul class="fancy-list">
+      <li><strong>Pression oncotique</strong> = pression exercée par les protéines à l'intérieur des vaisseaux</li>
+      <li>Fuite de protéines dans les urines → ↓ pression oncotique → eau sort vers milieu interstitiel → <strong>Œdèmes</strong></li>
+      <li>Tableau d'anasarque (œdème généralisé) : Hydrocèle + Épanchement pleural + Ascite</li>
+    </ul>
+    <div class="alert-star">⭐ Œdème rénal → commence au <strong>visage</strong>. Œdème cardiaque → commence aux <strong>membres inférieurs</strong>. Dans la malnutrition → membres inférieurs aussi (signe du godet).</div>
+  </div>
+
+  <div class="section-card gold scroll-reveal">
+    <div class="section-title">Prise en charge <span class="badge badge-gold">Corticothérapie</span></div>
+    <div class="phase-steps">
+      <div class="phase-step">
+        <div class="phase-num">1er</div>
+        <div class="phase-content">
+          <strong>1er épisode de SN — Prednisone</strong>
+          <span>2 mg/kg/j × 4 semaines. Maximum 60–80 mg/j. Ex: enfant 45 kg → 45×2 = 90 mg → donner 60 mg (max) pendant 4 semaines.</span>
+        </div>
+      </div>
+      <div class="phase-step">
+        <div class="phase-num gold-bg">R</div>
+        <div class="phase-content">
+          <strong>Si absence de régression</strong>
+          <span>Méthylprednisolone IV : 3 perfusions (1g/1,73m²) à 48h d'intervalle (ex: mardi-jeudi-samedi).</span>
+        </div>
+      </div>
+    </div>
+    <div class="info-grid" style="margin-top:16px;">
+      <div class="info-item"><div class="label">Corticosensible</div><div class="value">Pronostic favorable — rémission complète</div></div>
+      <div class="info-item"><div class="label">Corticorésistant</div><div class="value">Pronostic défavorable → Biopsie rénale</div></div>
+      <div class="info-item"><div class="label">Rechute fréquente</div><div class="value">≥2 rechutes/6 mois ou ≥4 rechutes/an</div></div>
+      <div class="info-item"><div class="label">Corticodépendance</div><div class="value">Rémission + rechute dès diminution des doses</div></div>
+    </div>
+  </div>
+
+  <div class="section-card coral scroll-reveal">
+    <div class="section-title">Complications majeures <span class="badge badge-coral">À surveiller</span></div>
+    <ul class="fancy-list coral">
+      <li><strong>Infections</strong> — fuite de protéines → défaut d'opsonisation → infections répétées</li>
+      <li><strong>Thrombose</strong> — risque d'embolie pulmonaire (NE PAS laisser l'enfant allongé)</li>
+      <li><strong>Dénutrition</strong> / Hypoprotidémie sévère</li>
+      <li><strong>Diabète</strong> — corticothérapie au long cours</li>
+    </ul>
+    <div class="alert-warn">🔴 SN + hospitalisation : éviter ponctions membres inf. + cathéters veineux. Encourager la mobilisation !</div>
+    <div class="alert-nb">⚠️ Avant les diurétiques → donner d'abord de l'albumine. Alimentation désodée. Éviter sucres à absorption rapide.</div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Surveillance biologique <span class="badge">Suivi</span></div>
+    <ul class="fancy-list">
+      <li>Protéinurie + Albuminémie</li>
+      <li>Bilan rénal (BU)</li>
+      <li>Bilan lipidique / rénal</li>
+    </ul>
+    <div class="alert-nb">⚠️ Vaccination : &lt;2 ans → Prevenar | &gt;2 ans → Pneumo 23 (car défaut d'opsonisation = susceptible aux infections).</div>
+  </div>
+
+  <!-- QCM SN -->
+  <div class="qcm-section">
+    <div class="qcm-header"><div><div class="qcm-label">Évaluation</div><h3>QCM — Syndrome Néphrotique</h3></div></div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q1</span> Quel est le seul signe clinique du Syndrome Néphrotique ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','snq1')"><span class="opt-letter">A</span> Hématurie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq1')"><span class="opt-letter">B</span> HTA</button>
+        <button class="option" onclick="chkOpt(this,'correct','snq1')"><span class="opt-letter">C</span> Œdème</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq1')"><span class="opt-letter">D</span> Oligurie</button>
+      </div>
+      <div class="explication" id="expl-snq1"><strong>✅ Réponse C — Œdème</strong> : Le seul signe clinique du SN est l'œdème. La 1ère manifestation peut d'ailleurs être une complication (dyspnée, fièvre...).</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q2</span> Quelle est la prise en charge spécifique du 1er épisode de Syndrome Néphrotique ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','snq2')"><span class="opt-letter">A</span> Cyclophosphamide</button>
+        <button class="option" onclick="chkOpt(this,'correct','snq2')"><span class="opt-letter">B</span> Prednisone 2 mg/kg/j × 4 semaines</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq2')"><span class="opt-letter">C</span> Diurétiques seuls</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq2')"><span class="opt-letter">D</span> Biopsie rénale d'emblée</button>
+      </div>
+      <div class="explication" id="expl-snq2"><strong>✅ Réponse B</strong> : 1er épisode → Prednisone 2 mg/kg/j × 4 semaines (max 60-80 mg/j).</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q3</span> Un SN corticorésistant nécessite quelle investigation ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','snq3')"><span class="opt-letter">A</span> Scanner abdominal</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq3')"><span class="opt-letter">B</span> NFS seule</button>
+        <button class="option" onclick="chkOpt(this,'correct','snq3')"><span class="opt-letter">C</span> Ponction biopsie rénale</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq3')"><span class="opt-letter">D</span> Echographie rénale</button>
+      </div>
+      <div class="explication" id="expl-snq3"><strong>✅ Réponse C</strong> : SN corticorésistant → Biopsie rénale pour déterminer le type histologique et adapter le traitement.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q4</span> Pourquoi l'enfant atteint de SN ne doit-il pas rester allongé ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','snq4')"><span class="opt-letter">A</span> Risque d'escarres</button>
+        <button class="option" onclick="chkOpt(this,'correct','snq4')"><span class="opt-letter">B</span> Risque de thrombose / embolie pulmonaire</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq4')"><span class="opt-letter">C</span> Risque d'hyperglycémie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq4')"><span class="opt-letter">D</span> Risque d'infection urinaire</button>
+      </div>
+      <div class="explication" id="expl-snq4"><strong>✅ Réponse B</strong> : Risque de thrombose veineuse → embolie pulmonaire. Encourager la mobilisation. Éviter ponctions et cathéters dans les membres inférieurs.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q5</span> Qu'est-ce que la "corticodépendance" dans le SN ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','snq5')"><span class="opt-letter">A</span> Absence de réponse aux corticoïdes</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq5')"><span class="opt-letter">B</span> Réponse trop rapide aux corticoïdes</button>
+        <button class="option" onclick="chkOpt(this,'correct','snq5')"><span class="opt-letter">C</span> Rémission obtenue mais rechute dès diminution de la posologie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','snq5')"><span class="opt-letter">D</span> Corticothérapie prolongée sans effet</button>
+      </div>
+      <div class="explication" id="expl-snq5"><strong>✅ Réponse C</strong> : Corticodépendance = rémission posologique + rechute dès qu'on réduit les doses.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== CHAPITRE 7 : GNPIA ===================== -->
+<div class="chapter-page" id="chap-gnpia">
+  <div class="chap-header">
+    <div class="chap-icon ci-7">⚗️</div>
+    <div class="chap-title">
+      <h2>Glomérulonéphrite Post-Infectieuse</h2>
+      <p>Streptocoque β-hémolytique • Signes cliniques • Suivi</p>
+    </div>
+  </div>
+
+  <div class="section-card coral scroll-reveal">
+    <div class="section-title">Définition & Étiologie <span class="badge badge-coral">Post-Streptococcique</span></div>
+    <ul class="fancy-list coral">
+      <li>Processus inflammatoire au niveau des glomérules rénaux</li>
+      <li>Bactérie : <strong>Streptocoque β-hémolytique du groupe A</strong></li>
+      <li>Précédé de : Angine / Amygdalite OU lésions cutanées (impétigo, furoncles)</li>
+      <li>C'est la <strong>maladie glomérulaire la plus fréquente</strong> chez les enfants dans les pays sous-développés</li>
+    </ul>
+    <div class="alert-nb">⚠️ Le rein droit est plus bas situé que le rein gauche. Les reins = 2 organes en forme de haricot, en rétropéritoine. 1 à 2 millions de néphrons par rein.</div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Anatomie rénale <span class="badge">Rappel</span></div>
+    <div class="two-col">
+      <div>
+        <strong style="font-size:0.85rem;display:block;margin-bottom:8px;">Structure du rein</strong>
+        <ul class="fancy-list">
+          <li>Centrale → Médulla</li>
+          <li>Périphérique → Cortex (pyramides de Malpighi, néphrons)</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="font-size:0.85rem;display:block;margin-bottom:8px;">Rôles du néphron</strong>
+        <ul class="fancy-list">
+          <li>Filtration (glomérule)</li>
+          <li>Réabsorption (tubules)</li>
+          <li>Sécrétion (tubules)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="alert-star">⭐ Altération de la membrane basale glomérulaire → ↑ perméabilité → Sang dans les urines + Albumine + Protéines à bas poids moléculaire dans les urines.</div>
+  </div>
+
+  <div class="section-card gold scroll-reveal">
+    <div class="section-title">Signes cliniques <span class="badge badge-gold">Triade</span></div>
+    <div class="stat-row">
+      <div class="stat-pill gold-pill">Œdème + Rétention hydrosodée</div>
+      <div class="stat-pill gold-pill">HTA</div>
+      <div class="stat-pill gold-pill">Oligurie</div>
+    </div>
+    <ul class="fancy-list" style="margin-top:14px;">
+      <li>Hématurie macroscopique : urines couleur <strong>coca-cola</strong></li>
+      <li>Protéinurie (BU)</li>
+      <li><strong>OAP</strong> (Œdème Aigu Pulmonaire) → rétention hydrosodée → surveiller !</li>
+    </ul>
+  </div>
+
+  <div class="section-card blue scroll-reveal">
+    <div class="section-title">Examens & Traitement <span class="badge badge-blue">Prise en charge</span></div>
+    <div class="two-col">
+      <div>
+        <strong style="font-size:0.85rem;display:block;margin-bottom:8px;">Examens</strong>
+        <ul class="fancy-list">
+          <li>NFS → risque d'anémie (hémodilution)</li>
+          <li>Bilan rénal → risque d'atteinte rénale (oligurie)</li>
+          <li>ASLO (Antistreptolysine O) → confirme l'infection streptococcique</li>
+        </ul>
+      </div>
+      <div>
+        <strong style="font-size:0.85rem;display:block;margin-bottom:8px;">Traitement (symptomatique)</strong>
+        <ul class="fancy-list coral">
+          <li>Hospitalisation (HTA, OAP)</li>
+          <li>Diète désodée (rétention hydrosodée)</li>
+          <li>Traitement de l'HTA</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="section-card teal scroll-reveal">
+    <div class="section-title">Évolution & Suivi <span class="badge">Pronostic</span></div>
+    <table class="mini-table">
+      <tr><th>Paramètre</th><th>Délai de normalisation</th></tr>
+      <tr><td>Disparition des œdèmes</td><td>10 à 14 jours</td></tr>
+      <tr><td>Normalisation TA</td><td>2 semaines</td></tr>
+      <tr><td>Hématurie macroscopique</td><td>Disparaît à 4 semaines</td></tr>
+      <tr><td>Normalisation créatinine</td><td>8 semaines (95%)</td></tr>
+    </table>
+    <div class="alert-nb">⚠️ Si absence de régression → Ponction biopsie rénale + rechute.</div>
+  </div>
+
+  <!-- QCM GNPIA -->
+  <div class="qcm-section">
+    <div class="qcm-header"><div><div class="qcm-label">Évaluation</div><h3>QCM — Glomérulonéphrite Post-Infectieuse</h3></div></div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q1</span> Quelle bactérie est responsable de la glomérulonéphrite post-infectieuse la plus fréquente ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','gnq1')"><span class="opt-letter">A</span> Staphylococcus aureus</button>
+        <button class="option" onclick="chkOpt(this,'correct','gnq1')"><span class="opt-letter">B</span> Streptocoque β-hémolytique groupe A</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq1')"><span class="opt-letter">C</span> E. coli</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq1')"><span class="opt-letter">D</span> Pseudomonas aeruginosa</button>
+      </div>
+      <div class="explication" id="expl-gnq1"><strong>✅ Réponse B</strong> : Streptocoque β-hémolytique du groupe A → GN post-streptococcique. La plus fréquente chez les enfants dans les pays sous-développés.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q2</span> La triade clinique classique de la GN post-infectieuse est :</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','gnq2')"><span class="opt-letter">A</span> Fièvre, anémie, thrombopénie</button>
+        <button class="option" onclick="chkOpt(this,'correct','gnq2')"><span class="opt-letter">B</span> Œdème, HTA, Oligurie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq2')"><span class="opt-letter">C</span> Protéinurie massive, hypoalbuminémie, œdème</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq2')"><span class="opt-letter">D</span> Douleur lombaire, hématurie, HTA</button>
+      </div>
+      <div class="explication" id="expl-gnq2"><strong>✅ Réponse B</strong> : GN Post-infectieuse = Œdème (rétention hydrosodée) + HTA + Oligurie. Hématurie macroscopique "coca-cola" également.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q3</span> En combien de semaines la créatinine se normalise-t-elle chez 95% des patients ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','gnq3')"><span class="opt-letter">A</span> 2 semaines</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq3')"><span class="opt-letter">B</span> 4 semaines</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq3')"><span class="opt-letter">C</span> 6 semaines</button>
+        <button class="option" onclick="chkOpt(this,'correct','gnq3')"><span class="opt-letter">D</span> 8 semaines</button>
+      </div>
+      <div class="explication" id="expl-gnq3"><strong>✅ Réponse D — 8 semaines</strong> : Normalisation créatinine à 8 semaines (95%). HTA à 2 semaines, hématurie macroscopique à 4 semaines.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q4</span> L'ASLO est prescrit dans la GN post-infectieuse pour :</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','gnq4')"><span class="opt-letter">A</span> Mesurer la protéinurie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq4')"><span class="opt-letter">B</span> Évaluer la fonction rénale</button>
+        <button class="option" onclick="chkOpt(this,'correct','gnq4')"><span class="opt-letter">C</span> Confirmer l'infection streptococcique antérieure</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq4')"><span class="opt-letter">D</span> Dépister une thrombose</button>
+      </div>
+      <div class="explication" id="expl-gnq4"><strong>✅ Réponse C</strong> : ASLO (Antistreptolysine O) = anticorps contre le streptocoque → confirme l'infection streptococcique antérieure.</div>
+    </div>
+
+    <div class="qcm-card">
+      <div class="qcm-q"><span class="qnum">Q5</span> Quel est le traitement principal de la GN post-infectieuse (symptomatique) ?</div>
+      <div class="options">
+        <button class="option" onclick="chkOpt(this,'wrong','gnq5')"><span class="opt-letter">A</span> Corticothérapie</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq5')"><span class="opt-letter">B</span> Immunosuppresseurs</button>
+        <button class="option" onclick="chkOpt(this,'correct','gnq5')"><span class="opt-letter">C</span> Hospitalisation + Diète désodée + Traitement HTA</button>
+        <button class="option" onclick="chkOpt(this,'wrong','gnq5')"><span class="opt-letter">D</span> Dialyse systématique</button>
+      </div>
+      <div class="explication" id="expl-gnq5"><strong>✅ Réponse C</strong> : Traitement SYMPTOMATIQUE : Hospitalisation (HTA, OAP), diète désodée, traitement de l'HTA. PAS de corticoïdes (contrairement au SN).</div>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== QUIZ GÉNÉRAL ===================== -->
+<div class="chapter-page" id="chap-quiz">
+  <div class="quiz-gen-header">
+    <div style="font-size:2.5rem;margin-bottom:10px;">🎯</div>
+    <h2>Quiz Général d'Évaluation</h2>
+    <p>20 QCM transversaux + 3 Cas cliniques complets avec corrections</p>
+  </div>
+
+  <div id="quiz-container"></div>
+  <div id="score-display" class="score-board">
+    <div style="font-size:2.5rem;">🏆</div>
+    <div class="score-big" id="score-num">—</div>
+    <div class="score-label" id="score-msg">—</div>
+    <button class="btn btn-teal" onclick="resetQuiz()" style="margin:10px auto;display:block;">↺ Recommencer</button>
+  </div>
+
+  <!-- CAS CLINIQUES -->
+  <div style="margin-top:48px;">
+    <div class="qcm-header">
+      <div>
+        <div class="qcm-label">Cas Cliniques</div>
+        <h3>3 Cas avec corrections détaillées</h3>
+      </div>
+    </div>
+
+    <div class="cas-card">
+      <div class="cas-header">
+        <div class="cas-num">1</div>
+        <h3>Cas clinique — Malnutrition aiguë sévère</h3>
+      </div>
+      <div class="cas-scenario">
+        <strong>Scénario :</strong> Luckelson, garçon de 18 mois, est amené aux urgences par sa mère. Poids = 6,6 kg, Taille = 67,5 cm. Rapport P/T = -3,5 ET. La mère signale que l'enfant refuse de manger depuis 2 semaines, a de la diarrhée, et présente un gonflement des deux jambes avec signe du godet positif.
+      </div>
+      <div class="cas-question">❓ Questions :</div>
+      <ol style="font-size:0.88rem;line-height:1.8;margin-left:16px;color:var(--slate);">
+        <li>Posez le diagnostic nutritionnel.</li>
+        <li>Quelle phase de traitement initier ? Avec quel lait ?</li>
+        <li>Calculez le volume de lait par repas (8 repas/j).</li>
+        <li>Quelle complication particulière faut-il surveiller ?</li>
+      </ol>
+      <button class="btn btn-teal" style="margin-top:16px;" onclick="toggleCorr('cas1')">Voir la correction</button>
+      <div class="cas-correction" id="cas1">
+        <div class="corr-header">✅ CORRECTION DÉTAILLÉE</div>
+        <div class="corr-body">
+          <strong>1. Diagnostic :</strong> Kwashiorkor modéré à sévère (P/T = -3,5 ET + œdèmes bilatéraux + signe du godet). Le diagnostic est clinique.<br><br>
+          <strong>2. Phase :</strong> Phase 1 (Stabilisation). Lait = <strong>F75</strong>. Aussi : Antibiothérapie prophylactique + Vit A + Acide folique + Résomal (si déshydraté) + Déparasitage.<br><br>
+          <strong>3. Calcul :</strong> Volume total = 130 ml/kg × 6,6 kg ≈ 858 ml/j. 858 ÷ 8 repas = <strong>≈107 ml/repas</strong>. Apport calorique = (75 kcal × 858ml)/100 = 643 kcal/j.<br><br>
+          <strong>4. Complications à surveiller :</strong> Hypothermie (T° toutes 30 min) + Hypoglycémie (glycémie régulière) + Décompensation cardiaque (surtout si trop de sodium). Mesurer le poids pour surveiller la perte des œdèmes.
+        </div>
+      </div>
+    </div>
+
+    <div class="cas-card">
+      <div class="cas-header">
+        <div class="cas-num">2</div>
+        <h3>Cas clinique — Syndrome Néphrotique</h3>
+      </div>
+      <div class="cas-scenario">
+        <strong>Scénario :</strong> Nadia, fille de 5 ans, 18 kg. Amenée pour gonflement du visage apparu le matin. Examen : œdème facial bilatéral prenant le godet. Albuminémie = 18 g/L. Protéinurie = ++++. TA normale. Pas d'hématurie.
+      </div>
+      <div class="cas-question">❓ Questions :</div>
+      <ol style="font-size:0.88rem;line-height:1.8;margin-left:16px;color:var(--slate);">
+        <li>Posez le diagnostic et justifiez.</li>
+        <li>Quel traitement initier ? Quelle dose pour cet enfant ?</li>
+        <li>Quelles complications redouter ?</li>
+        <li>Définissez la corticosensibilité.</li>
+      </ol>
+      <button class="btn btn-teal" style="margin-top:16px;" onclick="toggleCorr('cas2')">Voir la correction</button>
+      <div class="cas-correction" id="cas2">
+        <div class="corr-header">✅ CORRECTION DÉTAILLÉE</div>
+        <div class="corr-body">
+          <strong>1. Diagnostic :</strong> Syndrome Néphrotique. Arguments : Protéinurie massive + Hypoalbuminémie (&lt;30 g/L) + Œdème (seul signe clinique). Pas d'hématurie ni d'HTA → SN pur.<br><br>
+          <strong>2. Traitement :</strong> Prednisone 2 mg/kg/j. 18 kg × 2 = 36 mg/j pendant <strong>4 semaines</strong>. (Maximum 60-80 mg/j, donc la dose de 36 mg est acceptable).<br><br>
+          <strong>3. Complications :</strong> Infections (défaut d'opsonisation), Thrombose veineuse (→ embolie pulmonaire), Diabète cortico-induit, Anasarque.<br><br>
+          <strong>4. Corticosensibilité :</strong> Régression de la protéinurie et des œdèmes après traitement par corticoïdes = pronostic favorable. Si pas de régression = corticorésistance → biopsie rénale.
+        </div>
+      </div>
+    </div>
+
+    <div class="cas-card">
+      <div class="cas-header">
+        <div class="cas-num">3</div>
+        <h3>Cas clinique — GN Post-Infectieuse</h3>
+      </div>
+      <div class="cas-scenario">
+        <strong>Scénario :</strong> Johny, garçon de 8 ans, se présente pour urines rouges (couleur coca-cola) depuis 3 jours, avec gonflement du visage. Il avait eu une angine 3 semaines auparavant traitée sans antibiotique. TA = 145/95 mmHg. ASLO positive. Créatinine élevée.
+      </div>
+      <div class="cas-question">❓ Questions :</div>
+      <ol style="font-size:0.88rem;line-height:1.8;margin-left:16px;color:var(--slate);">
+        <li>Quel est le diagnostic le plus probable ?</li>
+        <li>Quels examens complémentaires demander ?</li>
+        <li>Quel est le traitement ?</li>
+        <li>Quel est le pronostic à 8 semaines ?</li>
+      </ol>
+      <button class="btn btn-teal" style="margin-top:16px;" onclick="toggleCorr('cas3')">Voir la correction</button>
+      <div class="cas-correction" id="cas3">
+        <div class="corr-header">✅ CORRECTION DÉTAILLÉE</div>
+        <div class="corr-body">
+          <strong>1. Diagnostic :</strong> Glomérulonéphrite Post-Streptococcique. Arguments : Angine streptococcique récente + délai 3 semaines + hématurie macroscopique "coca-cola" + HTA + œdème + ASLO positive.<br><br>
+          <strong>2. Examens :</strong> NFS (anémie par hémodilution?), Bilan rénal (créatinine/urée), ASLO (déjà positive), ionogramme sanguin, protéinurie des 24h, radiographie thorax (chercher OAP).<br><br>
+          <strong>3. Traitement SYMPTOMATIQUE :</strong> Hospitalisation + Diète désodée (rétention hydrosodée) + Antihypertenseurs (HTA) + Surveiller balance entrées/sorties + Repos.<br><br>
+          <strong>4. Pronostic :</strong> Excellent (95%) : œdèmes disparaissent en 10-14 jours, TA se normalise en 2 semaines, hématurie macroscopique à 4 semaines, créatinine à 8 semaines. Si pas de normalisation → biopsie rénale.
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- end .content -->
+
+<script>
+// ===== LOADER =====
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    const l = document.getElementById('loader');
+    l.style.opacity = '0';
+    setTimeout(() => l.style.display = 'none', 500);
+  }, 800);
+});
+
+// ===== NAV =====
+function showChap(id) {
+  document.querySelectorAll('.chapter-page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('chap-' + id).classList.add('active');
+  event.target.classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  initScrollReveal();
+}
+
+// ===== QCM =====
+function chkOpt(btn, type, qid) {
+  const card = btn.closest('.qcm-card');
+  const opts = card.querySelectorAll('.option');
+  opts.forEach(o => o.classList.add('disabled'));
+  btn.classList.add(type);
+  const expl = document.getElementById('expl-' + qid);
+  if (expl) expl.classList.add('show');
+}
+
+// ===== CAS CLINIQUES =====
+function toggleCorr(id) {
+  const el = document.getElementById(id);
+  el.classList.toggle('show');
+}
+
+// ===== SCROLL REVEAL =====
+function initScrollReveal() {
+  const els = document.querySelectorAll('.scroll-reveal:not(.revealed)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('revealed'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  els.forEach(el => obs.observe(el));
+}
+initScrollReveal();
+
+// ===== QUIZ GÉNÉRAL =====
+const quizData = [
+  { q:"Quelle est la 1ère cause de vomissements en pédiatrie ?", opts:["Sténose du pylore","Reflux gastro-œsophagien","Syndrome infectieux","Invagination intestinale"], ans:2, expl:"Syndrome infectieux = 1ère cause de vomissements aigus chez l'enfant." },
+  { q:"En Phase 1 du traitement de la malnutrition sévère, quel lait utilise-t-on ?", opts:["Lait maternel","Lait F100","Lait F75","Plumpy nut"], ans:2, expl:"Lait F75 (75 kcal/100ml) en Phase 1. Le F100 est pour la Phase 2." },
+  { q:"Quel est le seul signe clinique du Syndrome Néphrotique ?", opts:["HTA","Hématurie","Protéinurie","Œdème"], ans:3, expl:"L'œdème est le SEUL signe clinique du SN." },
+  { q:"La fièvre axillaire est définie à partir de :", opts:["37,5°C","38°C","38,5°C","39°C"], ans:2, expl:"Fièvre axillaire ≥ 38,5°C. Fièvre rectale ≥ 38°C." },
+  { q:"Le Résomal est préféré au SRO classique chez le malnutri car :", opts:["Il est moins cher","Il contient moins de Na+ et plus de K+","Il contient plus de calcium","Il est plus facile à préparer"], ans:1, expl:"Résomal : moins de Na+ (évite décompensation cardiaque) + plus de K+ + plus de glucose (combat hypoglycémie)." },
+  { q:"L'ASLO confirme une infection par :", opts:["Staphylocoque","Streptocoque β-hémolytique","E. coli","Pseudomonas"], ans:1, expl:"ASLO (Antistreptolysine O) confirme une infection streptococcique antérieure." },
+  { q:"Besoin hydrique d'un enfant de 20 kg (Holliday) ?", opts:["1000 ml/j","1200 ml/j","1500 ml/j","2000 ml/j"], ans:2, expl:"10×100 + 10×50 = 1000 + 500 = 1500 ml/j." },
+  { q:"La triade du SHU comprend :", opts:["Fièvre + anémie + anurie","Insuffisance rénale + anémie + thrombopénie","HTA + protéinurie + hématurie","Œdème + ascite + hydrocèle"], ans:1, expl:"SHU = Insuffisance rénale + Anémie hémolytique + Thrombopénie." },
+  { q:"Un enfant en hypothermie → que chercher en 1er ?", opts:["Déshydratation","Hypoglycémie","Fièvre masquée","Méningite"], ans:1, expl:"Tout enfant en hypothermie = chercher l'hypoglycémie systématiquement !" },
+  { q:"Le médicament de 1er choix dans le traitement de la fièvre est :", opts:["Aspirine","Ibuprofène","Paracétamol","Métamizole"], ans:2, expl:"Paracétamol = médicament de choix (15 mg/kg/prise)." },
+  { q:"La glomérulonéphrite post-infectieuse est due le plus souvent à :", opts:["Salmonella","Streptocoque β-hémolytique A","Staphylocoque","Virus de la rougeole"], ans:1, expl:"Streptocoque β-hémolytique du groupe A → GN post-streptococcique." },
+  { q:"Le SN corticosensible a un pronostic :", opts:["Défavorable","Variable","Favorable","Toujours fatal"], ans:2, expl:"Corticosensible = rémission complète → pronostic FAVORABLE." },
+  { q:"Quel lait contient 100 kcal pour 100 ml ?", opts:["Lait F75","Lait maternel","Lait F100","Résomal"], ans:2, expl:"Lait F100 = 100 kcal/100ml. Utilisé en Phase 2 de la malnutrition." },
+  { q:"L'œdème du syndrome néphrotique commence par :", opts:["Les membres inférieurs","L'abdomen","Le visage","Le dos"], ans:2, expl:"Œdème rénal → commence au VISAGE. Œdème cardiaque → membres inférieurs." },
+  { q:"Quelle complication grave peut survenir en cas de sténose du pylore non traitée ?", opts:["Méningite","Déshydratation sévère et alcalose","Anémie ferriprive","Insuffisance rénale"], ans:1, expl:"Sténose du pylore → vomissements répétés → déshydratation sévère + alcalose métabolique (perte d'HCl)." },
+  { q:"En cas de diarrhée avec shigellose, quel traitement est systématique ?", opts:["Antiviral","Antibiothérapie","Corticoïdes","Réhydratation uniquement"], ans:1, expl:"Shigellose = antibiotique SYSTÉMATIQUE." },
+  { q:"La bandelette urinaire est utilisée chez l'enfant de moins de :", opts:["3 mois","6 mois","6 semaines","1 an"], ans:2, expl:"Bandelette urinaire = moins de 6 semaines. Si BU+ → ECBU. ECBU dès 1 mois." },
+  { q:"La normalisation de l'HTA dans la GN post-infectieuse survient en :", opts:["48 heures","1 semaine","2 semaines","8 semaines"], ans:2, expl:"TA se normalise en 2 semaines dans la GN post-infectieuse." },
+  { q:"Un enfant avec SN ne doit pas rester allongé car risque de :", opts:["Escarres","Thrombose / Embolie pulmonaire","Pneumonie","Hypoglycémie"], ans:1, expl:"Risque majeur = thrombose veineuse → embolie pulmonaire." },
+  { q:"La dose de Prednisone pour le 1er épisode de SN est :", opts:["1 mg/kg/j","2 mg/kg/j × 4 sem","3 mg/kg/j","5 mg/kg/j"], ans:1, expl:"Prednisone 2 mg/kg/j × 4 semaines. Maximum 60-80 mg/j." },
+];
+
+let quizAnswers = new Array(quizData.length).fill(null);
+let quizCorrect = 0;
+
+function buildQuiz() {
+  const container = document.getElementById('quiz-container');
+  container.innerHTML = '';
+  quizData.forEach((q, i) => {
+    const card = document.createElement('div');
+    card.className = 'qcm-card scroll-reveal';
+    card.innerHTML = `
+      <div class="qcm-q"><span class="qnum" style="background:var(--coral);">Q${i+1}</span> ${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,j) => `<button class="option" onclick="answerQuiz(${i},${j},${q.ans},this)">
+          <span class="opt-letter">${String.fromCharCode(65+j)}</span>${o}
+        </button>`).join('')}
+      </div>
+      <div class="explication" id="qexpl-${i}"><strong>${q.ans === q.ans ? '✅' : '❌'} Explication :</strong> ${q.expl}</div>
+    `;
+    container.appendChild(card);
+  });
+}
+
+function answerQuiz(qIdx, chosen, correct, btn) {
+  if (quizAnswers[qIdx] !== null) return;
+  quizAnswers[qIdx] = chosen;
+  const card = btn.closest('.qcm-card');
+  const opts = card.querySelectorAll('.option');
+  opts.forEach((o,i) => {
+    o.classList.add('disabled');
+    if (i === correct) o.classList.add('correct');
+    else if (i === chosen && chosen !== correct) o.classList.add('wrong');
+  });
+  document.getElementById('qexpl-' + qIdx).classList.add('show');
+
+  if (chosen === correct) quizCorrect++;
+
+  // Check if all answered
+  if (quizAnswers.every(a => a !== null)) {
+    const board = document.getElementById('score-display');
+    board.classList.add('show');
+    const pct = Math.round((quizCorrect / quizData.length) * 100);
+    document.getElementById('score-num').textContent = `${quizCorrect} / ${quizData.length}`;
+    let msg = pct >= 80 ? `🎉 Excellent ! ${pct}% — Tu maîtrises le cours !` :
+              pct >= 60 ? `👍 Bien ! ${pct}% — Continue à réviser.` :
+              `📚 ${pct}% — Reprends les fiches et réessaie !`;
+    const color = pct >= 80 ? 'var(--teal)' : pct >= 60 ? 'var(--gold)' : 'var(--coral)';
+    document.getElementById('score-num').style.color = color;
+    document.getElementById('score-msg').textContent = msg;
+    board.scrollIntoView({ behavior: 'smooth' });
+  }
+}
+
+function resetQuiz() {
+  quizAnswers = new Array(quizData.length).fill(null);
+  quizCorrect = 0;
+  document.getElementById('score-display').classList.remove('show');
+  buildQuiz();
+  initScrollReveal();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+buildQuiz();
+</script>
+</body>
+</html>
